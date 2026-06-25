@@ -194,13 +194,8 @@ export default function FeedbackPage() {
       ? `Hi ${parentName},`
       : 'Hi Parent,';
 
-    const extraLines: string[] = [];
-    if (year) extraLines.push(`Year focus: ${year}`);
-    if (tutorName) extraLines.push(`Tutor: ${tutorName}`);
-    const extraBlock = extraLines.length ? extraLines.join('\n') + '\n\n' : '';
-
-    return `${greeting}\n\n${main}\n\n${extraBlock}${defaultClosing(campusName)}`;
-  }, [custom, template, tokens, campusName, tutorName, parentName, year]);
+    return `${greeting}\n\n${main}\n\n${defaultClosing(campusName)}`;
+  }, [custom, template, tokens, campusName, parentName]);
 
   const canSend = !!student && !!body && !!subjectLine;
 
